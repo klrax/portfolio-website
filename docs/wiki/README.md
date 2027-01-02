@@ -1,16 +1,41 @@
-# portfolio-website — Documentation Wiki
+# portfolio-website — Documentation
 
-Comprehensive codebase documentation for `klrax/portfolio-website`, generated from DeepWiki.
+Personal developer portfolio built with **Next.js 16** (App Router), **React 19**, **TypeScript 5**, and **Tailwind CSS v4**, configured for Vercel deployment.
 
-## Table of Contents
+## Architecture
 
-- [1 Overview](./1-overview.md)
-  - [1.1 Getting Started & Workflow](./1.1-getting-started-and-workflow.md)
-  - [1.2 Agent & Developer Guidelines](./1.2-agent-and-developer-guidelines.md)
-- [2 Application & UI Layer](./2-application-and-ui-layer.md)
-  - [2.1 App Router Pages & Layout](./2.1-app-router-pages-and-layout.md)
-  - [2.2 Styling & Static Assets](./2.2-styling-and-static-assets.md)
-- [3 Build & Tooling Configuration](./3-build-and-tooling-configuration.md)
-  - [3.1 Next.js & TypeScript Configuration](./3.1-next-js-and-typescript-configuration.md)
-  - [3.2 Linting & Dependency Management](./3.2-linting-and-dependency-management.md)
-- [4 Glossary](./4-glossary.md)
+```mermaid
+graph LR
+    Layout["src/app/layout.tsx<br/>Geist fonts & metadata"] --> Page["src/app/page.tsx<br/>Landing page"]
+    CSS["src/app/globals.css<br/>Tailwind v4 & theme vars"] --> Layout
+    PostCSS["postcss.config.mjs<br/>@tailwindcss/postcss"] --> CSS
+    Assets["public/*.svg"] --> Page
+```
+
+## Quick Start
+
+```bash
+npm install
+npm run dev      # Start dev server (http://localhost:3000)
+npm run build    # Production build (next build)
+npm run start    # Serve production build
+npm run lint     # ESLint 9 flat config check
+```
+
+## Repository Layout
+
+| Path | Purpose |
+| :--- | :--- |
+| [`src/app/layout.tsx`](../../src/app/layout.tsx) | Root layout, metadata, and Geist Sans/Mono font loading |
+| [`src/app/page.tsx`](../../src/app/page.tsx) | Home page route (`/`) |
+| [`src/app/globals.css`](../../src/app/globals.css) | Tailwind v4 `@import "tailwindcss"`, `@theme inline` tokens, and `prefers-color-scheme: dark` overrides |
+| [`postcss.config.mjs`](../../postcss.config.mjs) | Registers `@tailwindcss/postcss` |
+| [`next.config.ts`](../../next.config.ts) | Next.js configuration |
+| [`eslint.config.mjs`](../../eslint.config.mjs) | ESLint 9 flat config using `eslint-config-next` |
+| [`tsconfig.json`](../../tsconfig.json) | TypeScript strict config with `@/*` path alias to `./src/*` |
+| [`public/`](../../public) | Static SVG assets (`next.svg`, `vercel.svg`, `globe.svg`, `file.svg`, `window.svg`) |
+| [`AGENTS.md`](../../AGENTS.md) / [`CLAUDE.md`](../../CLAUDE.md) | Next.js 16 agent rules (check `node_modules/next/dist/docs/` before writing code) |
+
+## Deployment
+
+Zero-configuration deployment on Vercel: pushes trigger `npm run build` (`next build`), ignoring `.next/`, `out/`, `node_modules/`, and `.env*` per [`.gitignore`](../../.gitignore).
